@@ -25,11 +25,17 @@ def test_is_relative_path(path, expected):
 
 
 def test_get_callback():
-    d = audformat.core.common.HeaderDict(
-        get_callback=lambda key, value: value + value,
-    )
+    calls = []
+
+    def get_callback(key, value):
+        calls.append((key, value))
+        return value + value
+
+    d = audformat.core.common.HeaderDict(get_callback=get_callback)
     d["a"] = 1
+    assert calls == []
     assert d["a"] == 2
+    assert calls == [("a", 1)]
 
 
 def test_repr():
