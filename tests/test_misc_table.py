@@ -1315,7 +1315,7 @@ def test_get_column(table, column, expected):
 
 def test_get_index():
     table = pytest.DB["misc"]
-    index = table.index[:2]
+    index = table.index[[2, 0]]
     pd.testing.assert_frame_equal(table.get(index), table.df.loc[index])
 
 
