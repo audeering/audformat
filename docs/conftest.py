@@ -6,6 +6,9 @@ from sybil.parsers.rest import DocTestParser
 from sybil.parsers.rest import PythonCodeBlockParser
 from sybil.parsers.rest import SkipParser
 
+from audformat.core.conftest import DOCTESTS_SUPPORTED
+from audformat.core.conftest import pandas_display  # noqa: F401
+
 
 # Collect doctests
 #
@@ -17,8 +20,9 @@ parsers = [
     PythonCodeBlockParser(),
     SkipParser(),
 ]
-pytest_collect_file = sybil.Sybil(
-    parsers=parsers,
-    pattern="*.rst",
-    fixtures=["tmpdir"],
-).pytest()
+if DOCTESTS_SUPPORTED:
+    pytest_collect_file = sybil.Sybil(
+        parsers=parsers,
+        pattern="*.rst",
+        fixtures=["pandas_display", "tmpdir"],
+    ).pytest()

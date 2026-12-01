@@ -96,9 +96,9 @@ audio/004.wav 0 days 00:00:00.276361409 0 days 00:00:00.625730112    0.717525  <
               0 days 00:00:02.320023510 0 days 00:00:02.419307606    0.607638  <NA>
               0 days 00:00:02.798096347 0 days 00:00:02.892323558    0.918130  <NA>
               0 days 00:00:03.617486299 0 days 00:00:03.943024074    0.414640  <NA>
-audio/001.wav 0 days 00:00:00           NaT                               NaN    40
-audio/002.wav 0 days 00:00:00           NaT                               NaN    33
-audio/003.wav 0 days 00:00:00           NaT                               NaN    38
+audio/001.wav 0 days 00:00:00.000000000 NaT                               NaN    40
+audio/002.wav 0 days 00:00:00.000000000 NaT                               NaN    33
+audio/003.wav 0 days 00:00:00.000000000 NaT                               NaN    38
 
 Or, if you just want to have the likability information for all segments,
 for which age information is available:

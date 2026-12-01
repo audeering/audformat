@@ -343,7 +343,7 @@ def concat(
                             "right": column[intersection],
                         }
                     )
-                    combine.dropna(inplace=True)
+                    combine = combine.dropna()
                     differ = combine["left"] != combine["right"]
 
                     if np.any(differ):
@@ -1486,7 +1486,7 @@ def read_csv(
         index = filewise_index(files)
     else:
         index = segmented_index(files, starts=starts, ends=ends)
-    frame.drop(drop, axis="columns", inplace=True)
+    frame = frame.drop(drop, axis="columns")
 
     if len(frame.columns) == 0 and not as_dataframe:
         return index
