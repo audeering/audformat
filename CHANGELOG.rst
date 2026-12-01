@@ -7,6 +7,16 @@ The format is based on `Keep a Changelog`_,
 and this project adheres to `Semantic Versioning`_.
 
 
+Version 1.4.4 (2026-12-01)
+--------------------------
+
+* Changed: dataframe updates by
+  ``audformat.Table.drop_columns(inplace=True)``
+  and ``audformat.Table.drop_files(inplace=True)``
+  do not affect a dataframe requested before with ``audformat.Table.df``
+* Fixed: avoid deprecation warning with ``pandas>=3.1``
+
+
 Version 1.4.3 (2026-10-09)
 --------------------------
 
