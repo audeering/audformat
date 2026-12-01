@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
   <link rel="stylesheet" href="_static/css/audeering.css" type="text/css" />
   <link rel="stylesheet" href="_static/graphviz.css" type="text/css" />
+  <link rel="stylesheet" href="_static/sphinx_autodoc_typehints.css" type="text/css" />
   <link rel="stylesheet" href="_static/copybutton.css" type="text/css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" type="text/css" />
   <link rel="stylesheet" href="_static/katex-math.css" type="text/css" />
@@ -70,7 +71,7 @@
             
             
               <div class="version">
-                v1.4.3
+                v1.4.4
               </div>
             
           
@@ -127,6 +128,7 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#version-1-4-4-2026-12-01">Version 1.4.4 (2026-12-01)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#version-1-4-3-2026-10-09">Version 1.4.3 (2026-10-09)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#version-1-4-2-2026-05-12">Version 1.4.2 (2026-05-12)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#version-1-4-1-2026-04-13">Version 1.4.1 (2026-04-13)</a></li>
@@ -228,6 +230,16 @@
 <p>All notable changes to this project will be documented in this file.</p>
 <p>The format is based on <a class="reference external" href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>,
 and this project adheres to <a class="reference external" href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
+<section id="version-1-4-4-2026-12-01">
+<h2>Version 1.4.4 (2026-12-01)<a class="headerlink" href="#version-1-4-4-2026-12-01" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Changed: dataframe updates by
+<code class="docutils literal notranslate"><span class="pre">audformat.Table.drop_columns(inplace=True)</span></code>
+and <code class="docutils literal notranslate"><span class="pre">audformat.Table.drop_files(inplace=True)</span></code>
+do not affect a dataframe requested before with <code class="docutils literal notranslate"><span class="pre">audformat.Table.df</span></code></p></li>
+<li><p>Fixed: avoid deprecation warning with <code class="docutils literal notranslate"><span class="pre">pandas&gt;=3.1</span></code></p></li>
+</ul>
+</section>
 <section id="version-1-4-3-2026-10-09">
 <h2>Version 1.4.3 (2026-10-09)<a class="headerlink" href="#version-1-4-3-2026-10-09" title="Link to this heading">¶</a></h2>
 <ul class="simple">
@@ -981,7 +993,7 @@ and <code class="docutils literal notranslate"><span class="pre">audformat.Colum
         
         
         
-          Built with <a href="https://www.sphinx-doc.org">Sphinx</a> on 2026/10/09 using the <a href="https://github.com/audeering/sphinx-audeering-theme/">audEERING theme</a>
+          Built with <a href="https://www.sphinx-doc.org">Sphinx</a> on 2026/12/01 using the <a href="https://github.com/audeering/sphinx-audeering-theme/">audEERING theme</a>
         
     </p>
   </div>

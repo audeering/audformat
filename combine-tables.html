@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
   <link rel="stylesheet" href="_static/css/audeering.css" type="text/css" />
   <link rel="stylesheet" href="_static/graphviz.css" type="text/css" />
+  <link rel="stylesheet" href="_static/sphinx_autodoc_typehints.css" type="text/css" />
   <link rel="stylesheet" href="_static/copybutton.css" type="text/css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" type="text/css" />
   <link rel="stylesheet" href="_static/katex-math.css" type="text/css" />
@@ -71,7 +72,7 @@
             
             
               <div class="version">
-                v1.4.3
+                v1.4.4
               </div>
             
           
@@ -197,7 +198,7 @@ for age and likability:</p>
 <span class="p">)</span>
 </pre></div>
 </div>
-<p>Which results in the following two <a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.0.6)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code></a>:</p>
+<p>Which results in the following two <a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code></a>:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">db</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
 <span class="go">               age</span>
 <span class="go">file</span>
@@ -256,9 +257,9 @@ for age and likability:</p>
 <span class="go">              0 days 00:00:02.320023510 0 days 00:00:02.419307606    0.607638  &lt;NA&gt;</span>
 <span class="go">              0 days 00:00:02.798096347 0 days 00:00:02.892323558    0.918130  &lt;NA&gt;</span>
 <span class="go">              0 days 00:00:03.617486299 0 days 00:00:03.943024074    0.414640  &lt;NA&gt;</span>
-<span class="go">audio/001.wav 0 days 00:00:00           NaT                               NaN    40</span>
-<span class="go">audio/002.wav 0 days 00:00:00           NaT                               NaN    33</span>
-<span class="go">audio/003.wav 0 days 00:00:00           NaT                               NaN    38</span>
+<span class="go">audio/001.wav 0 days 00:00:00.000000000 NaT                               NaN    40</span>
+<span class="go">audio/002.wav 0 days 00:00:00.000000000 NaT                               NaN    33</span>
+<span class="go">audio/003.wav 0 days 00:00:00.000000000 NaT                               NaN    38</span>
 </pre></div>
 </div>
 <p>Or, if you just want to have the likability information for all segments,
@@ -383,7 +384,7 @@ and add a gender scheme:</p>
         
         
         
-          Built with <a href="https://www.sphinx-doc.org">Sphinx</a> on 2026/10/09 using the <a href="https://github.com/audeering/sphinx-audeering-theme/">audEERING theme</a>
+          Built with <a href="https://www.sphinx-doc.org">Sphinx</a> on 2026/12/01 using the <a href="https://github.com/audeering/sphinx-audeering-theme/">audEERING theme</a>
         
     </p>
   </div>

@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
   <link rel="stylesheet" href="../_static/css/audeering.css" type="text/css" />
   <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/sphinx_autodoc_typehints.css" type="text/css" />
   <link rel="stylesheet" href="../_static/copybutton.css" type="text/css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" type="text/css" />
   <link rel="stylesheet" href="../_static/katex-math.css" type="text/css" />
@@ -71,7 +72,7 @@
             
             
               <div class="version">
-                v1.4.3
+                v1.4.4
               </div>
             
           
@@ -208,7 +209,7 @@ of the <a class="reference internal" href="../data-header.html#scheme"><span cla
 and should never be changed by a user.</p>
 <p>Use <code class="docutils literal notranslate"><span class="pre">DATE</span></code>
 to handle time and date information,
-e.g. as provided by <a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime.datetime</span></code></a>.
+e.g. as provided by <a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime.datetime</span></code></a>.
 Use <code class="docutils literal notranslate"><span class="pre">TIME</span></code>
 to handle duration values.</p>
 </dd></dl>
@@ -238,7 +239,7 @@ to handle duration values.</p>
 <span class="sig-prename descclassname"><span class="pre">DataType.</span></span><span class="sig-name descname"><span class="pre">DATE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'date'</span></span><a class="headerlink" href="#audformat.define.DataType.DATE" title="Link to this definition">¶</a></dt>
 <dd><p>Date data type.</p>
 <p>Data type to store date information,
-e.g. as provided by <a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime.datetime</span></code></a>.</p>
+e.g. as provided by <a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime.datetime</span></code></a>.</p>
 </dd></dl>
 
 </section>
@@ -267,9 +268,9 @@ e.g. as provided by <a class="reference external" href="https://docs.python.org/
 <span class="sig-prename descclassname"><span class="pre">DataType.</span></span><span class="sig-name descname"><span class="pre">OBJECT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'object'</span></span><a class="headerlink" href="#audformat.define.DataType.OBJECT" title="Link to this definition">¶</a></dt>
 <dd><p>Object data type.</p>
 <p>This should be used if no other data type fits.
-Inside <a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/index.html#module-pandas" title="(in pandas v3.0.6)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pandas</span></code></a> it is stored
+Inside <a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/index.html#module-pandas" title="(in pandas v3.1)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pandas</span></code></a> it is stored
 as the <code class="docutils literal notranslate"><span class="pre">object</span></code> data type,
-compare <a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.dtypes.html#pandas.DataFrame.dtypes" title="(in pandas v3.0.6)"><code class="xref py py-attr docutils literal notranslate"><span class="pre">pandas.DataFrame.dtypes</span></code></a>.</p>
+compare <a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.dtypes.html#pandas.DataFrame.dtypes" title="(in pandas v3.1)"><code class="xref py py-attr docutils literal notranslate"><span class="pre">pandas.DataFrame.dtypes</span></code></a>.</p>
 </dd></dl>
 
 </section>
@@ -289,7 +290,7 @@ compare <a class="reference external" href="https://pandas.pydata.org/pandas-doc
 <span class="sig-prename descclassname"><span class="pre">DataType.</span></span><span class="sig-name descname"><span class="pre">TIME</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'time'</span></span><a class="headerlink" href="#audformat.define.DataType.TIME" title="Link to this definition">¶</a></dt>
 <dd><p>Time data type.</p>
 <p>Data type to store durations,
-e.g. as provided by <a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Timedelta.html#pandas.Timedelta" title="(in pandas v3.0.6)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.Timedelta</span></code></a>.</p>
+e.g. as provided by <a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Timedelta.html#pandas.Timedelta" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.Timedelta</span></code></a>.</p>
 </dd></dl>
 
 </section>
@@ -318,7 +319,7 @@ e.g. as provided by <a class="reference external" href="https://pandas.pydata.or
         
         
         
-          Built with <a href="https://www.sphinx-doc.org">Sphinx</a> on 2026/10/09 using the <a href="https://github.com/audeering/sphinx-audeering-theme/">audEERING theme</a>
+          Built with <a href="https://www.sphinx-doc.org">Sphinx</a> on 2026/12/01 using the <a href="https://github.com/audeering/sphinx-audeering-theme/">audEERING theme</a>
         
     </p>
   </div>
