@@ -1436,7 +1436,7 @@ def test_map(table, map):
                         map=mapped_column,
                     )
         if column not in mapped_columns:
-            expected.drop(columns=column, inplace=True)
+            expected = expected.drop(columns=column)
     pd.testing.assert_frame_equal(result, expected)
 
 

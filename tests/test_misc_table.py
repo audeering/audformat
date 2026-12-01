@@ -1313,6 +1313,12 @@ def test_get_column(table, column, expected):
     pd.testing.assert_series_equal(table[column].get(), expected)
 
 
+def test_get_index():
+    table = pytest.DB["misc"]
+    index = table.index[:2]
+    pd.testing.assert_frame_equal(table.get(index), table.df.loc[index])
+
+
 @pytest.mark.parametrize(
     "index",
     [

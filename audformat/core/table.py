@@ -37,6 +37,14 @@ _KEY_VERSION = "audformat-version"
 _KEY_DATAFRAME = "df"
 _KEY_HASH = "hash"
 
+# ``pandas>=3.1`` always parses floats in CSV files with full precision
+# and deprecated the ``float_precision`` argument of ``pandas.read_csv()``
+CSV_FLOAT_PRECISION = (
+    None
+    if audeer.LooseVersion(pd.__version__) >= audeer.LooseVersion("3.1")
+    else "round_trip"
+)
+
 
 class Base(HeaderBase):
     r"""Table base class."""
@@ -291,7 +299,7 @@ class Base(HeaderBase):
         column_ids_ = set()
         for column_id in column_ids:
             column_ids_.add(column_id)
-        self.df.drop(column_ids_, inplace=True, axis="columns")
+        self._df = self.df.drop(column_ids_, axis="columns")
         for column_id in column_ids_:
             self.columns.pop(column_id)
 
@@ -444,7 +452,7 @@ class Base(HeaderBase):
                                 map=mapped_column,
                             )
                 if column not in mapped_columns:
-                    result.drop(columns=column, inplace=True)
+                    result = result.drop(columns=column)
 
         return result.copy() if (copy and not result_is_copy) else result
 
@@ -945,7 +953,7 @@ class Base(HeaderBase):
                 dtype=dtypes_wo_converters,
                 index_col=levels,
                 converters=converters,
-                float_precision="round_trip",
+                float_precision=CSV_FLOAT_PRECISION,
             )
 
         self._df = df
@@ -1301,8 +1309,6 @@ class Base(HeaderBase):
     def _set_index(self, df: pd.DataFrame, columns: Sequence) -> pd.DataFrame:
         r"""Set columns as index.
 
-        Setting of index columns is performed inplace!
-
         Args:
             df: dataframe
             columns: columns to be set as index of dataframe
@@ -1318,7 +1324,7 @@ class Base(HeaderBase):
         #
         if len(columns) > 1:
             dtypes = {column: df[column].dtype for column in columns}
-        df.set_index(columns, inplace=True)
+        df = df.set_index(columns)
         if len(columns) > 1:
             df.index = utils.set_index_dtypes(df.index, dtypes)
         return df
@@ -1730,7 +1736,7 @@ class Table(Base):
                 level = "file"
             else:
                 level = None
-            self.df.drop(index, inplace=True, level=level)
+            self._df = self.df.drop(index, level=level)
 
         return self
 

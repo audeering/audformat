@@ -24,6 +24,23 @@ def test_is_relative_path(path, expected):
     assert relative == expected
 
 
+def test_get_callback():
+    d = audformat.core.common.HeaderDict(
+        get_callback=lambda key, value: value + value,
+    )
+    d["a"] = 1
+    assert d["a"] == 2
+
+
+def test_repr():
+    d = audformat.core.common.HeaderDict()
+    assert repr(d) == ""
+    d["b"] = 1
+    d["a"] = "text"
+    assert repr(d) == "a:\n  text\nb:\n  1"
+    assert repr(d) == d.dump()
+
+
 def test_items_order():
     d = audformat.core.common.HeaderDict(sort_by_key=False)
     d["b"] = 1
