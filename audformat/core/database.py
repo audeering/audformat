@@ -11,10 +11,11 @@ import numpy as np
 import oyaml as yaml
 
 
+# safe loader: a shared db.yaml must not construct arbitrary Python objects
 try:
-    from yaml import CLoader as Loader
+    from yaml import CSafeLoader as Loader
 except ImportError:  # pragma: nocover
-    from yaml import Loader
+    from yaml import SafeLoader as Loader
 import pandas as pd
 
 import audeer
