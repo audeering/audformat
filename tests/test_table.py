@@ -513,6 +513,25 @@ def test_copy(table):
 
 
 @pytest.mark.parametrize(
+    "table",
+    [
+        audformat.Table(description="Recordings", meta={"source": "studio"}),
+        audformat.MiscTable(
+            pd.Index([1], name="session"),
+            description="Sessions",
+            meta={"source": "studio"},
+        ),
+    ],
+)
+def test_copy_table_metadata(table):
+    table_copy = table.copy()
+    assert table_copy.description == table.description
+    assert table_copy.meta == table.meta
+    table_copy.meta["source"] = "field"
+    assert table.meta["source"] == "studio"
+
+
+@pytest.mark.parametrize(
     "inplace",
     [
         False,

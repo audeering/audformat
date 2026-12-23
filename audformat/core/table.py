@@ -263,6 +263,8 @@ class Base(HeaderBase):
             self.df.index,
             media_id=self.media_id,
             split_id=self.split_id,
+            description=self.description,
+            meta=self.meta.copy(),
         )
         table._db = self.db
         for column_id, column in self.columns.items():
