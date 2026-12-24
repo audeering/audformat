@@ -1355,10 +1355,19 @@ def map_file_path(
         return index
 
     if is_segmented_index(index):
-        index = index.set_levels(
-            index.levels[0].map(func),
-            level=0,
+        files = index.levels[0].map(func)
+        if files.is_unique:
+            return index.set_levels(files, level=0)
+
+        # Distinct source paths may collapse to one file without
+        # collapsing any complete (file, start, end) index entries.
+        index = segmented_index(
+            files.take(index.codes[0], fill_value=True),
+            index.get_level_values(define.IndexField.START),
+            index.get_level_values(define.IndexField.END),
         )
+        if index.has_duplicates:
+            raise ValueError("Mapped segmented index contains duplicate entries.")
     else:
         index = index.map(func)
 
