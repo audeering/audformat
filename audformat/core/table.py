@@ -806,14 +806,17 @@ class Base(HeaderBase):
                     )
                 else:
                     if column.scheme is not None:
-                        if column.scheme_id in self.db.schemes:
+                        existing_scheme = self.db.schemes.get(
+                            column.scheme_id, missing_schemes.get(column.scheme_id)
+                        )
+                        if existing_scheme is not None:
                             assert_equal(
                                 "Cannot copy scheme of column "
                                 f"'{other._id}.{column_id}' "
                                 "as a different scheme with ID "
                                 f"'{column.scheme_id}' "
                                 "exists",
-                                self.db.schemes[column.scheme_id],
+                                existing_scheme,
                                 column.scheme,
                             )
                         else:
@@ -833,12 +836,15 @@ class Base(HeaderBase):
                     )
                 else:
                     if column.rater is not None:
-                        if column.rater_id in self.db.raters:
+                        existing_rater = self.db.raters.get(
+                            column.rater_id, missing_raters.get(column.rater_id)
+                        )
+                        if existing_rater is not None:
                             assert_equal(
-                                f"db1.raters['{column.scheme_id}'] "
+                                f"db1.raters['{column.rater_id}'] "
                                 "does not match "
-                                f"db2.raters['{column.scheme_id}']",
-                                self.db.raters[column.rater_id],
+                                f"db2.raters['{column.rater_id}']",
+                                existing_rater,
                                 column.rater,
                             )
                         else:
