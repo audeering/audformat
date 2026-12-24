@@ -259,8 +259,11 @@ class Base(HeaderBase):
             new table object
 
         """
+        index = (
+            None if isinstance(self, MiscTable) and self.levels is None else self.index
+        )
         table = self.__class__(
-            self.df.index,
+            index,
             media_id=self.media_id,
             split_id=self.split_id,
         )
@@ -363,17 +366,33 @@ class Base(HeaderBase):
         """
         table = self if inplace else self.copy()
 
-        index = _maybe_convert_dtype_to_string(index)
-        _assert_table_index(self, index, "extend")
+        if isinstance(table, Table):
+            index = _maybe_convert_dtype_to_string(index)
+        index_schema = None
+        if isinstance(table, MiscTable) and table.levels is None and not len(table):
+            index_schema = MiscTable(index)
+            index = index_schema.index
+            for name in index.names:
+                if name in table.columns:
+                    raise ValueError(
+                        f"Index level {name!r} matches an existing column."
+                    )
+            new_index = utils.union([index[:0], index])
+        else:
+            _assert_table_index(self, index, "extend")
+            new_index = utils.union([table.index, index])
 
-        new_index = utils.union([table.index, index])
-        table._df = table.df.reindex(new_index)
+        df = table.df.reindex(new_index)
         if fill_values is not None:
             if isinstance(fill_values, dict):
                 for key, value in fill_values.items():
-                    table.df.fillna({key: value}, inplace=True)
+                    df.fillna({key: value}, inplace=True)
             else:
-                table.df.fillna(fill_values, inplace=True)
+                df.fillna(fill_values, inplace=True)
+
+        table._df = df
+        if index_schema is not None:
+            table.levels = index_schema.levels
 
         if inplace:
             _maybe_update_scheme(table)
