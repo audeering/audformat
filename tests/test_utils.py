@@ -3473,3 +3473,23 @@ def test_union(max_num_seg_thres, objs, expected):
         )
 
     audformat.core.utils.UNION_MAX_INDEX_LEN_THRES = max_num_seg_thres_default
+
+
+@pytest.mark.parametrize("same_interval", [False, True])
+def test_map_file_path_shared_target(same_interval):
+    paths = ["dir/./clip.wav", "dir/clip.wav"]
+    starts = [1, 1 if same_interval else 0]
+    ends = [2, 2 if same_interval else 1]
+    index = audformat.segmented_index(paths, starts, ends)
+
+    def normalize(path):
+        return path.replace("/./", "/")
+
+    if same_interval:
+        with pytest.raises(ValueError, match="duplicate entries"):
+            audformat.utils.map_file_path(index, normalize)
+    else:
+        expected = audformat.segmented_index(["dir/clip.wav"] * 2, starts, ends)
+        pd.testing.assert_index_equal(
+            audformat.utils.map_file_path(index, normalize), expected
+        )
