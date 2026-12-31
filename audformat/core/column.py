@@ -247,7 +247,12 @@ class Column(HeaderBase):
             if labels is None:
                 raise ValueError(f"Scheme '{self.scheme_id}' has no labels.")
 
-            if not any(labels.values()):
+            # A list of labels expands to empty dictionaries, whereas scalar
+            # values such as 0 and False provide a valid mapping.
+            if all(
+                value is None or (isinstance(value, dict) and not value)
+                for value in labels.values()
+            ):
                 raise ValueError(
                     f"Scheme '{self.scheme_id}' provides no mapping for its labels."
                 )
