@@ -391,6 +391,39 @@ def test_map(column, map, expected_dtype):
     pd.testing.assert_series_equal(result, expected)
 
 
+@pytest.mark.parametrize(
+    "value, expected_dtype",
+    [
+        (0, "Int64"),
+        (False, "boolean"),
+        ("", "string"),
+        (None, None),
+        ({}, None),
+        ([], None),
+        ((), None),
+    ],
+)
+def test_map_falsey_values(value, expected_dtype):
+    db = audformat.Database("db")
+    db.schemes["class"] = audformat.Scheme(labels={"a": value, "b": value})
+    index = audformat.filewise_index(["1.wav", "2.wav"])
+    db["files"] = audformat.Table(index)
+    db["files"]["label"] = audformat.Column(scheme_id="class")
+    column = db["files"]["label"]
+    column.set(["a", "b"])
+
+    if expected_dtype is None:
+        with pytest.raises(ValueError, match="provides no mapping"):
+            column.get(map="target")
+        return
+
+    result = column.get(map="target")
+    expected = pd.Series(
+        [value, value], index=index, dtype=expected_dtype, name="target"
+    )
+    pd.testing.assert_series_equal(result, expected)
+
+
 @pytest.fixture(scope="function")
 def db_scheme_with_labels():
     r"""Database with different scheme labels as dictionary."""
