@@ -397,6 +397,10 @@ def test_map(column, map, expected_dtype):
         (0, "Int64"),
         (False, "boolean"),
         ("", "string"),
+        (None, None),
+        ({}, None),
+        ([], None),
+        ((), None),
     ],
 )
 def test_map_falsey_values(value, expected_dtype):
@@ -407,6 +411,11 @@ def test_map_falsey_values(value, expected_dtype):
     db["files"]["label"] = audformat.Column(scheme_id="class")
     column = db["files"]["label"]
     column.set(["a", "b"])
+
+    if expected_dtype is None:
+        with pytest.raises(ValueError, match="provides no mapping"):
+            column.get(map="target")
+        return
 
     result = column.get(map="target")
     expected = pd.Series(
